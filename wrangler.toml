@@ -6,6 +6,10 @@ compatibility_date = "2026-07-01"
 [triggers]
 crons = ["0 10 * * *"]
 
+[[routes]]
+pattern = "jobs.mehtahouse.cc"
+custom_domain = true
+
 [[d1_databases]]
 binding = "DB"
 database_name = "samara-jobs"
