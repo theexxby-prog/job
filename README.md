@@ -36,11 +36,22 @@ Each new listing gets one Claude call (haiku) returning:
 
 Only listings ≥ `MIN_SCORE` (default 6) surface. Tune the profile and thresholds in `wrangler.toml` — no code changes needed.
 
-## Dashboard views
-- **Active** — unhandled matches ≥ MIN_SCORE, with Applied / Skip / ☆ Save actions
-- **Saved** — bookmarked jobs kept for future reference (any status)
-- **Map** — active matches plotted on OpenStreetMap (teal = 8+, amber = 6–7), pins from Adzuna geo data
-- **Applied / All** — application history and the full scored table
+## Dashboard (mobile-first)
+Built for a phone: bottom tab bar, collapsed cards that expand on tap, dark mode,
+and "Add to Home Screen" support (`/manifest.json` + inline icon) so it opens
+standalone without browser chrome.
+
+- **Jobs** — unhandled matches ≥ MIN_SCORE. Each card collapses to score, title,
+  employer, location, hours-countable, setting and pay; tap to expand for Claude's
+  rationale, the full listing text, and the actions.
+- **Saved** — ☆-bookmarked jobs, kept regardless of status.
+- **Map** — active matches on OpenStreetMap (teal = 8+, amber = 6–7); pins stacked
+  at one clinic are fanned out so each stays tappable.
+- **Applied / All** — application history and the full scored table.
+
+Filter chips (All / Hours count / Score 8+) filter client-side. Applied and Skip
+animate the card away with an Undo toast. HTML responses are `no-store` so a
+bookmarked phone never renders a stale list.
 
 `/run?days=N&key=…` overrides `MAX_DAYS_OLD` for one-off backfills.
 
