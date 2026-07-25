@@ -1,0 +1,30 @@
+name = "samara-job-finder"
+main = "src/index.js"
+compatibility_date = "2026-07-01"
+
+# Daily at 10:00 UTC = 6:00 AM ET
+[triggers]
+crons = ["0 10 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "samara-jobs"
+database_id = "3cda7d10-c816-4ad7-98b4-7b080dfe12fd"
+
+[vars]
+# Search phrases — one Adzuna call per phrase per region
+SEARCH_PHRASES = "physical therapy aide|physical therapist aide|physical therapy technician|rehab technician|rehabilitation aide|rehab aide|therapy aide"
+# Adzuna `where` values
+REGIONS = "New Jersey|New York, New York"
+# Days back to search (first run backfills; keep small after that)
+MAX_DAYS_OLD = "7"
+# Minimum Claude fit score (1-10) to surface on dashboard/digest
+MIN_SCORE = "6"
+# Candidate profile used by the scoring prompt — edit freely
+PROFILE = "Kinesiology senior graduating May 2027, pursuing a DPT (Doctor of Physical Therapy). Needs PAID entry-level roles in NJ or NYC metro where she works under licensed physical therapists so hours count as PTCAS observation/experience hours. Ideal: PT aide, rehab tech, rehabilitation aide in outpatient ortho, inpatient/acute, SNF, or pediatric settings. Not looking for: gym personal trainer, front desk only, roles requiring PT/PTA license or prior certification."
+
+# Secrets — set with `wrangler secret put <NAME>`:
+#   ADZUNA_APP_ID, ADZUNA_APP_KEY  (free at developer.adzuna.com)
+#   ANTHROPIC_API_KEY              (scoring)
+#   ACCESS_KEY                     (any random string; gates the dashboard)
+#   RESEND_API_KEY, DIGEST_TO      (optional email digest)
