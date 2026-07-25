@@ -16,8 +16,8 @@ database_id = "3cda7d10-c816-4ad7-98b4-7b080dfe12fd"
 SEARCH_PHRASES = "physical therapy aide|physical therapist aide|physical therapy technician|rehab technician|rehabilitation aide|rehab aide|therapy aide"
 # Adzuna `where` values
 REGIONS = "New Jersey|New York, New York"
-# Days back to search (first run backfills; keep small after that)
-MAX_DAYS_OLD = "7"
+# Days back to search (first run backfilled 7 days on 2026-07-25; keep small now)
+MAX_DAYS_OLD = "2"
 # Minimum Claude fit score (1-10) to surface on dashboard/digest
 MIN_SCORE = "6"
 # Candidate profile used by the scoring prompt — edit freely
