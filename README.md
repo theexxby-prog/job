@@ -36,6 +36,14 @@ Each new listing gets one Claude call (haiku) returning:
 
 Only listings ≥ `MIN_SCORE` (default 6) surface. Tune the profile and thresholds in `wrangler.toml` — no code changes needed.
 
+## Dashboard views
+- **Active** — unhandled matches ≥ MIN_SCORE, with Applied / Skip / ☆ Save actions
+- **Saved** — bookmarked jobs kept for future reference (any status)
+- **Map** — active matches plotted on OpenStreetMap (teal = 8+, amber = 6–7), pins from Adzuna geo data
+- **Applied / All** — application history and the full scored table
+
+`/run?days=N&key=…` overrides `MAX_DAYS_OLD` for one-off backfills.
+
 ## Cost
 Workers + D1 free tier, Adzuna free, ~30–50 haiku calls/day ≈ pennies/month.
 

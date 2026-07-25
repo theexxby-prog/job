@@ -3,7 +3,7 @@
 
 const BASE = "https://api.adzuna.com/v1/api/jobs/us/search/1";
 
-export async function fetchAdzuna(env) {
+export async function fetchAdzuna(env, daysOverride) {
   const phrases = env.SEARCH_PHRASES.split("|").map((s) => s.trim());
   const regions = env.REGIONS.split("|").map((s) => s.trim());
   const results = [];
@@ -17,7 +17,7 @@ export async function fetchAdzuna(env) {
         results_per_page: "50",
         what_phrase: phrase,
         where: region,
-        max_days_old: env.MAX_DAYS_OLD || "7",
+        max_days_old: daysOverride || env.MAX_DAYS_OLD || "7",
         sort_by: "date",
       });
       try {
@@ -37,6 +37,8 @@ export async function fetchAdzuna(env) {
             posted_date: (j.created || "").slice(0, 10),
             salary_min: j.salary_min || null,
             salary_max: j.salary_max || null,
+            lat: j.latitude ?? null,
+            lng: j.longitude ?? null,
             description: (j.description || "").replace(/<[^>]+>/g, "").trim(),
           });
         }

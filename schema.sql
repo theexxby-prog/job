@@ -10,6 +10,8 @@ CREATE TABLE IF NOT EXISTS jobs (
   salary_min REAL,
   salary_max REAL,
   description TEXT,
+  lat REAL,                           -- from source geo data; powers the map view
+  lng REAL,
   -- Claude scoring output
   score INTEGER,                      -- 1-10 fit
   hours_countable TEXT,               -- yes | no | unclear
@@ -17,6 +19,7 @@ CREATE TABLE IF NOT EXISTS jobs (
   why TEXT,                           -- one-line rationale
   -- workflow
   status TEXT DEFAULT 'new',          -- new | seen | applied | rejected
+  saved INTEGER DEFAULT 0,            -- bookmarked for future reference
   created_at TEXT DEFAULT (datetime('now'))
 );
 
